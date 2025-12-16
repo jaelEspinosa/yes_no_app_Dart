@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 
 
-const Color _customColor = Color(0xFF49149F);
+// const Color _customColor = Color(0xFF49149F);
 
 const List<Color> _colorThemes = [
    Colors.blue,

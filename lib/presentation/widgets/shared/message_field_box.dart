@@ -1,9 +1,12 @@
-import 'dart:math';
+
 
 import 'package:flutter/material.dart';
 
 class MessageFieldBox extends StatelessWidget {
-  const MessageFieldBox({super.key});
+  final ValueChanged<String> onValue;
+  
+  const MessageFieldBox({super.key, required this.onValue});
+
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,7 @@ class MessageFieldBox extends StatelessWidget {
                 icon: const Icon( Icons.send_rounded),
                 onPressed: () {
                  final textValue = textController.text;
-                 print('button: $textValue');
+                 onValue( textValue );
                  textController.clear();
                  
               },
@@ -42,7 +45,7 @@ class MessageFieldBox extends StatelessWidget {
           controller: textController,
           decoration: inputDecoration,
           onFieldSubmitted: (value) {
-            print('valor enviado: $value');
+            onValue( value );
             textController.clear();
             focusNode.requestFocus();
           },
